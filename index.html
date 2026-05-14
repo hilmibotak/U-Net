@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>U-Net Architecture Animation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <div class="header">
+    <h1>U-Net Architecture</h1>
+    <p class="subtitle">Deep Learning Model for Semantic Image Segmentation</p>
+  </div>
+
+  <div class="unet-container">
+    <!-- Level 1 -->
+    <div class="level level-1">
+      <div class="col left">
+        <div class="block block-glass encoder" id="enc1">
+          <span class="label">Input Image</span>
+          <span class="dim">256x256x3</span>
+        </div>
+        <div class="arrow-down" id="ad1">↓ Downsample</div>
+      </div>
+      
+      <div class="skip-connection" id="skip1">
+        <div class="skip-pulse"></div>
+        <div class="skip-text">Copy & Crop</div>
+      </div>
+      
+      <div class="col right">
+        <div class="block block-glass decoder" id="dec1">
+          <span class="label">Output Map</span>
+          <span class="dim">256x256x1</span>
+        </div>
+        <!-- No arrow up here, top of the U -->
+      </div>
+    </div>
+    
+    <!-- Level 2 -->
+    <div class="level level-2">
+      <div class="col left">
+        <div class="block block-glass encoder" id="enc2">
+          <span class="label">Conv Block 1</span>
+          <span class="dim">128x128x64</span>
+        </div>
+        <div class="arrow-down" id="ad2">↓ Downsample</div>
+      </div>
+      
+      <div class="skip-connection" id="skip2">
+        <div class="skip-pulse"></div>
+        <div class="skip-text">Copy & Crop</div>
+      </div>
+      
+      <div class="col right">
+        <div class="block block-glass decoder" id="dec2">
+          <span class="label">UpConv 1</span>
+          <span class="dim">128x128x64</span>
+        </div>
+        <div class="arrow-up" id="au1">↑ Upsample</div>
+      </div>
+    </div>
+    
+    <!-- Level 3 -->
+    <div class="level level-3">
+      <div class="col left">
+        <div class="block block-glass encoder" id="enc3">
+          <span class="label">Conv Block 2</span>
+          <span class="dim">64x64x128</span>
+        </div>
+        <div class="arrow-down" id="ad3">↓ Downsample</div>
+      </div>
+      
+      <div class="skip-connection" id="skip3">
+        <div class="skip-pulse"></div>
+        <div class="skip-text">Copy & Crop</div>
+      </div>
+      
+      <div class="col right">
+        <div class="block block-glass decoder" id="dec3">
+          <span class="label">UpConv 2</span>
+          <span class="dim">64x64x128</span>
+        </div>
+        <div class="arrow-up" id="au2">↑ Upsample</div>
+      </div>
+    </div>
+
+    <!-- Level 4 (Bottleneck) -->
+    <div class="level level-4">
+      <div class="block block-glass bottleneck" id="bot">
+        <span class="label">Bottleneck</span>
+        <span class="dim">32x32x256</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="animateBtn">Initialize Data Flow</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
